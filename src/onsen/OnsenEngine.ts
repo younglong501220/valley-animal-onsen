@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { OnsenAudioFX } from './audio';
-import { CaretakerRig, createCaretakerMesh, createSumikkoMesh } from './characters';
+import { CaretakerRig, createCaretakerMesh, createGuestMesh } from './characters';
 import {
   buildOnsenEnvironment,
   OnsenEnvironment,
@@ -30,10 +30,10 @@ import {
   MAINTENANCE_COSTS,
   PoolSlot,
   RestTower,
-  SumikkoType,
+  GuestType,
 } from './types';
 
-const SUMIKKO_TYPES: SumikkoType[] = ['shirokuma', 'penguin', 'tonkatsu', 'tokage'];
+const GUEST_TYPES: GuestType[] = ['capybara', 'snowmonkey', 'duckling', 'otter'];
 const STACK_LAYER_STEP = 0.9;
 
 const DAY_SKY = new THREE.Color(0xffefe0);
@@ -738,8 +738,8 @@ export class OnsenEngine {
 
   private spawnGuest(): void {
     if (this.guests.length >= this.maxGuests) return;
-    const type = SUMIKKO_TYPES[Math.floor(Math.random() * SUMIKKO_TYPES.length)];
-    const mesh = createSumikkoMesh(type);
+    const type = GUEST_TYPES[Math.floor(Math.random() * GUEST_TYPES.length)];
+    const mesh = createGuestMesh(type);
     const startX = (Math.random() - 0.5) * 1.1;
     mesh.position.set(startX, 0.52, 8.6);
     this.scene.add(mesh);

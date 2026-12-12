@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export type SumikkoType = 'shirokuma' | 'penguin' | 'tonkatsu' | 'tokage';
+export type GuestType = 'capybara' | 'snowmonkey' | 'duckling' | 'otter';
 
 export type GuestState =
   | 'ENTERING'
@@ -68,7 +68,7 @@ export interface RestTower {
 
 export interface GuestAgent {
   id: string;
-  type: SumikkoType;
+  type: GuestType;
   mesh: THREE.Group;
   state: GuestState;
   waypoints: THREE.Vector3[];

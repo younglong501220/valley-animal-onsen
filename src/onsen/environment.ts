@@ -122,7 +122,7 @@ export function buildOnsenEnvironment(
     [-3.4, 2.5],
   ].forEach((p) => addSteppingStone(p[0], p[1]));
 
-  // 4. Raised Tatami Rest Area (Stage for Sumikko Stacking!)
+  // 4. Raised Tatami Rest Area (Stage for guest stacking!)
   const tatamiGroup = new THREE.Group();
   const tatamiDeckFrame = new THREE.Mesh(
     new THREE.BoxGeometry(4.4, 0.24, 4.4),

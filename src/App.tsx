@@ -143,7 +143,7 @@ export default function App() {
           <div className="pointer-events-auto flex flex-wrap items-center gap-2.5">
             <div className="hidden items-center gap-1.5 rounded-[24px] border-[3px] border-[#5A3E2B] bg-gradient-to-br from-[#FFE4EC] to-[#FFF7D6] px-4 py-1.5 text-[15px] font-black tracking-wide text-[#5A3E2B] shadow-[0_4px_0_#CBB59D] xl:flex whitespace-nowrap">
               <span aria-hidden="true">♨️</span>
-              <span>角落小夥伴：暖呼呼溫泉</span>
+              <span>山谷動物湯屋：暖呼呼溫泉</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[24px] border-[3px] border-[#5A3E2B] bg-[#FFFDF5] px-4 py-1.5 text-[13px] font-extrabold text-[#5A3E2B] shadow-[0_4px_0_#CBB59D] sm:text-[14px]">
@@ -247,7 +247,7 @@ export default function App() {
               <div className="flex items-center gap-2 rounded-[20px] border-[3px] border-[#5A3E2B] bg-[#FFF1D0] px-4 py-1 text-[13px] font-black text-[#B85214] shadow-[0_3px_0_#CBB59D] tabular-nums">
                 <span aria-hidden="true">🍡</span>
                 <span>
-                  角落疊疊樂 ({hud.maxStackHeight}層) 發動中！金幣產出速度 2 倍速！
+                  動物疊疊樂 ({hud.maxStackHeight}層) 發動中！金幣產出速度 2 倍速！
                 </span>
               </div>
             )}
