@@ -1253,6 +1253,43 @@ export class OnsenEngine {
     });
   }
 
+  // ==================== 存檔 ====================
+  public toSaveData() {
+    return {
+      v: 1 as const,
+      coins: this.coins,
+      servedCount: this.servedCount,
+      yuzuLevel: this.yuzuLevel,
+      teaLevel: this.teaLevel,
+      chairLevel: this.chairLevel,
+      staffLevel: this.staffLevel,
+      waterCleanliness: this.waterCleanliness,
+      tidiness: this.tidiness,
+      ambientMess: this.ambientMess,
+      isNight: this.isNight,
+      maxStackHeight: this.maxStackHeight,
+    };
+  }
+
+  /** 讀取存檔：還原金幣與數值，並依等級重新蓋出設施 */
+  public applySaveData(d: ReturnType<OnsenEngine['toSaveData']> | null): boolean {
+    if (!d || d.v !== 1) return false;
+    this.coins = d.coins;
+    this.servedCount = d.servedCount;
+    this.staffLevel = Math.min(this.maxStaffLevel, Math.max(1, d.staffLevel));
+    this.waterCleanliness = d.waterCleanliness;
+    this.tidiness = d.tidiness;
+    this.ambientMess = d.ambientMess;
+    this.isNight = d.isNight;
+    this.maxStackHeight = d.maxStackHeight;
+    const clamp = (n: number) => Math.min(this.maxFacilityLevel, Math.max(0, n | 0));
+    for (let lv = 1; lv <= clamp(d.yuzuLevel); lv++) { this.yuzuLevel = lv; this.facilities.buildOrUpgradeYuzuBath(lv); }
+    for (let lv = 1; lv <= clamp(d.teaLevel); lv++) { this.teaLevel = lv; this.facilities.buildOrUpgradeTeaStall(lv); }
+    for (let lv = 1; lv <= clamp(d.chairLevel); lv++) { this.chairLevel = lv; this.facilities.buildOrUpgradeMassageChair(lv); }
+    this.emitHud();
+    return true;
+  }
+
   // Public interactive actions called from React HUD
   public buildYuzu(): void {
     if (this.yuzuLevel >= this.maxFacilityLevel) return;

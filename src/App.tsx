@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, Moon, Sun, Volume2, VolumeX } from 'lucide-react';
+import { ChevronDown, ChevronUp, Moon, Sun, Volume2, VolumeX, RotateCcw } from 'lucide-react';
 import { OnsenEngine } from './onsen/OnsenEngine';
 import { FACILITY_COSTS, HudSnapshot, MAINTENANCE_COSTS } from './onsen/types';
+import { readSave, writeSave, clearSave, startAutoSave, showSaveToast } from './saveGame';
+
+// 本機存檔：金幣、設施等級、管理員等級、水質與整潔度、日夜
+const SAVE_KEY = 'valley-animal-onsen-save-v1';
+let savingDisabled = false;
 
 type DockTab = 'facilities' | 'maintenance';
 
@@ -61,6 +66,10 @@ export default function App() {
     });
 
     engineRef.current = engine;
+    if (engine.applySaveData(readSave(SAVE_KEY))) showSaveToast('已讀取上次的溫泉旅館進度');
+    const stopAutoSave = startAutoSave(() => {
+      if (!savingDisabled) writeSave(SAVE_KEY, engine.toSaveData());
+    });
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'h' || e.key === 'H') {
@@ -70,6 +79,7 @@ export default function App() {
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
+      stopAutoSave();
       window.removeEventListener('keydown', handleKeyDown);
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
@@ -222,6 +232,21 @@ export default function App() {
             >
               {hud.isNight ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               <span>{hud.isNight ? '切換白天暖陽' : '切換夜間點燈'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (!window.confirm('確定要重新開始嗎？金幣與設施都會回到最初。')) return;
+                savingDisabled = true;
+                clearSave(SAVE_KEY);
+                window.location.reload();
+              }}
+              aria-label="重新開始（清除存檔）"
+              title="重新開始（清除存檔）"
+              className="flex cursor-pointer items-center justify-center rounded-[24px] border-[3px] border-[#5A3E2B] bg-[#FFF3D1] p-2 text-[#5A3E2B] shadow-[0_4px_0_#CBB59D] transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0.5"
+            >
+              <RotateCcw className="h-4 w-4" />
             </button>
 
             <button
