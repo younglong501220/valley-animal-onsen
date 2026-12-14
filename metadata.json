@@ -1,6 +1,0 @@
-{
-  "name": "山谷動物湯屋：暖呼呼溫泉",
-  "description": "療癒系 3D 日式溫泉旅館模擬遊戲：水豚、雪猴、小鴨與水獺來泡湯，動物疊疊樂雙倍收益、設施升級與日夜石燈籠點燈。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
